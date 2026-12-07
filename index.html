@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Automação Novelinha</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #faf2e4;
+        --surface: #fffaf0;
+        --surface-2: #f3e7d3;
+        --text: #2a1838;
+        --dim: #7a688c;
+        --border: #e6d5ba;
+        --accent: #d81b60;
+        --accent-soft: #fbe3ee;
+        --gold: #a86e0a;
+        --gold-soft: #f7ead0;
+        --danger: #b91c1c;
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #22122e;
+          --surface: #2f1a40;
+          --surface-2: #3a2150;
+          --text: #fdf6ec;
+          --dim: #b3a1c7;
+          --border: #4c2f66;
+          --accent: #ff4d8d;
+          --accent-soft: #47203a;
+          --gold: #f5b942;
+          --gold-soft: #42331a;
+          --danger: #f87171;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .font-display { font-family: "Playfair Display", Georgia, "Times New Roman", serif; }
+      main { max-width: 42rem; margin: 0 auto; padding: 0.5rem 1rem 3rem; }
+      h1 { font-size: 1.875rem; font-weight: 800; line-height: 1.2; margin: 1rem 0 0.25rem; }
+      h2 { font-size: 1.5rem; font-weight: 700; margin: 2rem 0 0; }
+      h2 .count { font-size: 1rem; font-weight: 600; color: var(--dim); }
+      h3 { font-size: 1.125rem; font-weight: 700; margin: 0; }
+      p { margin: 0.25rem 0; }
+      .dim { color: var(--dim); }
+      .small { font-size: 0.875rem; }
+      .tiny { font-size: 0.75rem; }
+
+      .card {
+        background: var(--surface);
+        border-radius: var(--radius);
+        padding: 1rem;
+        box-shadow: 0 1px 3px rgba(42, 24, 56, 0.12);
+        margin-top: 0.75rem;
+      }
+      label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.25rem; }
+      input[type="text"], textarea, select {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+        color: var(--text);
+        padding: 0.5rem 0.75rem;
+        font: inherit;
+        font-size: 1rem;
+      }
+      input::placeholder, textarea::placeholder { color: var(--dim); }
+      textarea { resize: vertical; }
+      .field { margin-top: 0.75rem; }
+      .field:first-of-type { margin-top: 0.75rem; }
+      .error { color: var(--accent); font-size: 0.875rem; font-weight: 500; margin-top: 0.35rem; min-height: 0; }
+      .error:empty { display: none; }
+
+      button, .btn {
+        min-height: 2.25rem;
+        font: inherit;
+        cursor: pointer;
+      }
+      .btn-primary {
+        display: inline-flex; align-items: center; justify-content: center;
+        background: var(--accent); color: #fff; border: none;
+        border-radius: 999px; padding: 0.75rem 1.25rem;
+        font-weight: 700; font-size: 1rem; width: 100%;
+      }
+      .btn-primary:disabled { opacity: 0.6; }
+      .btn-copy {
+        background: var(--accent); color: #fff; border: none;
+        border-radius: 999px; padding: 0.5rem 1rem;
+        font-size: 0.875rem; font-weight: 600;
+      }
+      .btn-open {
+        display: inline-flex; align-items: center;
+        border: 1px solid var(--gold); color: var(--gold);
+        border-radius: 999px; padding: 0.5rem 1rem;
+        font-size: 0.875rem; font-weight: 600; text-decoration: none;
+        min-height: 2.25rem;
+      }
+      .btn-ghost {
+        background: transparent; color: var(--text);
+        border: 1px solid var(--border); border-radius: 999px;
+        padding: 0.5rem 1rem; font-size: 0.875rem; font-weight: 600;
+      }
+      .btn-danger-solid {
+        background: #b91c1c; color: #fff; border: none;
+        border-radius: 999px; padding: 0.5rem 1rem;
+        font-size: 0.875rem; font-weight: 600;
+      }
+      .btn-danger-text {
+        background: none; border: none; color: var(--danger);
+        font-size: 0.875rem; font-weight: 600; padding: 0.25rem 0;
+      }
+      .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+      .row.mt { margin-top: 0.5rem; }
+
+      .prompt-box {
+        white-space: pre-wrap; word-break: break-word;
+        background: var(--surface-2); border-radius: var(--radius);
+        padding: 0.75rem; font-size: 0.875rem; line-height: 1.6; margin: 0;
+      }
+      .section-title {
+        font-size: 0.875rem; font-weight: 700; letter-spacing: 0.04em;
+        text-transform: uppercase; color: var(--gold); margin: 0;
+      }
+      .badge-lock {
+        background: var(--gold-soft); color: var(--gold);
+        border-radius: 999px; padding: 0.15rem 0.55rem;
+        font-size: 0.75rem; font-weight: 700; white-space: nowrap;
+      }
+      .novelinha-btn {
+        display: block; width: 100%; text-align: left;
+        background: var(--surface); border: none; border-radius: var(--radius);
+        padding: 1rem; box-shadow: 0 1px 3px rgba(42, 24, 56, 0.12);
+        color: var(--text); margin-top: 0.75rem;
+      }
+      .novelinha-btn .t { font-size: 1.25rem; font-weight: 700; display: block; }
+      .novelinha-btn .meta { color: var(--gold); font-size: 0.875rem; font-weight: 600; display: block; margin-top: 0.4rem; }
+      .char-flex { display: flex; gap: 0.75rem; }
+      .char-img {
+        width: 5rem; height: 6rem; object-fit: cover; flex-shrink: 0;
+        border-radius: var(--radius); background: var(--surface-2);
+      }
+      .char-noimg {
+        width: 5rem; height: 6rem; flex-shrink: 0;
+        border-radius: var(--radius); background: var(--surface-2);
+        display: flex; align-items: center; justify-content: center;
+        text-align: center; font-size: 0.75rem; color: var(--dim); padding: 0.25rem;
+      }
+      .step { display: flex; gap: 0.75rem; align-items: flex-start; }
+      .step-num {
+        width: 2rem; height: 2rem; flex-shrink: 0; border-radius: 999px;
+        background: var(--gold-soft); color: var(--gold);
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 800;
+      }
+      .scene-num {
+        width: 2.5rem; height: 2.5rem; flex-shrink: 0; border-radius: 999px;
+        background: var(--gold-soft); color: var(--gold);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.125rem; font-weight: 800;
+      }
+      .fala-item {
+        background: var(--surface-2); border-radius: var(--radius); padding: 0.75rem;
+      }
+      .fala-item textarea { background: var(--surface); margin-top: 0.4rem; }
+      details summary { cursor: pointer; padding: 0.35rem 0; font-size: 0.875rem; font-weight: 600; color: var(--gold); min-height: 2.25rem; }
+      .divider { border-top: 1px solid var(--border); margin-top: 1rem; padding-top: 0.75rem; }
+      .back-btn { background: none; border: none; color: var(--gold); font-weight: 600; font-size: 0.875rem; padding: 0.5rem 0; }
+      .warn-box {
+        background: var(--gold-soft); color: var(--gold);
+        border-radius: var(--radius); padding: 0.75rem;
+        font-size: 0.875rem; font-weight: 500;
+      }
+      .stack > * + * { margin-top: 0.75rem; }
+      .stack-lg > * + * { margin-top: 1.25rem; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main id="app"></main>
+
+    <script>
+      "use strict";
+
+      var CHATGPT_URL = "https://chatgpt.com/";
+      var CLAUDE_URL = "https://claude.ai/";
+      var FLOW_URL = "https://flow.google.com/";
+
+      // ------------------------------------------------------------------
+      // State (kept in memory while the app is open; use Exportar/Importar
+      // to keep a backup copy as a file)
+      // ------------------------------------------------------------------
+      var state = { novelinhas: [] };
+      var selectedId = null;
+      var uidCounter = 0;
+      function uid() {
+        uidCounter += 1;
+        return Date.now().toString(36) + "-" + uidCounter.toString(36);
+      }
+
+      function findNovelinha(id) {
+        for (var i = 0; i < state.novelinhas.length; i++) {
+          if (state.novelinhas[i].id === id) return state.novelinhas[i];
+        }
+        return null;
+      }
+      function findPersonagem(nov, pid) {
+        if (!nov) return null;
+        for (var i = 0; i < nov.personagens.length; i++) {
+          if (nov.personagens[i].id === pid) return nov.personagens[i];
+        }
+        return null;
+      }
+
+      // ------------------------------------------------------------------
+      // Prompt builders (the automation's templates)
+      // ------------------------------------------------------------------
+      function estiloDaNovelinha(nov) {
+        return nov.estiloVisual && nov.estiloVisual.trim()
+          ? nov.estiloVisual.trim()
+          : "colorful 3D cartoon style, cute and expressive";
+      }
+
+      function promptImagemPersonagem(nov, p) {
+        return (
+          "Character reference sheet portrait of " + p.nome + ": " + p.aparencia + ". " +
+          estiloDaNovelinha(nov) + ". Single character only, front view, head and shoulders, " +
+          "plain soft background, friendly expression, high detail, vertical portrait. " +
+          "This exact design — same face, same colors, same outfit — will be reused unchanged " +
+          "as the locked reference in every scene."
+        );
+      }
+
+      function promptFlow(nov, cena, fala) {
+        var p = findPersonagem(nov, fala.personagemId);
+        var nome = p ? p.nome : fala.personagemNome;
+        var aparencia = p ? p.aparencia : "";
+        var voz = p ? p.voz : "";
+        var texto = fala.texto.trim() || "[escreva a fala curta aqui]";
+        return (
+          "Vertical video 9:16, about 10 seconds. " + estiloDaNovelinha(nov) + ". " +
+          "Use the attached reference image of " + nome + " and keep the character exactly the same" +
+          (aparencia ? ": " + aparencia : "") + ". " +
+          "Static camera, no camera movement. Only " + nome + " speaks and only their mouth moves; " +
+          "every other character stays completely still. Scene: " + cena.ideia + " " +
+          nome + " says in Brazilian Portuguese" + (voz ? ", with this locked voice: " + voz : "") +
+          ": \"" + texto + "\""
+        );
+      }
+
+      function promptRevisaoClaude(nov, cena) {
+        var linhas = [];
+        linhas.push("Claude, revise esta cena da minha novelinha \"" + nov.titulo + "\" (cena " + cena.numero + ").");
+        linhas.push("");
+        linhas.push("Ideia da cena: " + cena.ideia);
+        linhas.push("");
+        linhas.push("Personagens travados (aparência e voz nunca mudam):");
+        nov.personagens.forEach(function (p) {
+          linhas.push("- " + p.nome + " | aparência: " + p.aparencia + " | voz: " + p.voz);
+        });
+        linhas.push("");
+        linhas.push("Falas da cena:");
+        cena.pacote.falas.forEach(function (f, i) {
+          var p = findPersonagem(nov, f.personagemId);
+          var nome = p ? p.nome : f.personagemNome;
+          var voz = p ? p.voz : "";
+          linhas.push((i + 1) + ". " + nome + (voz ? " (" + voz + ")" : "") + ": \"" + (f.texto.trim() || "[fala ainda não escrita]") + "\"");
+        });
+        linhas.push("");
+        linhas.push("Confira: (1) cada fala combina com a voz travada do personagem; (2) cada fala cabe em ~10 segundos de vídeo (até umas 25 palavras); (3) a ordem das falas faz sentido. Sugira melhorias curtas, sem mudar a aparência nem a voz de ninguém.");
+        return linhas.join("\n");
+      }
+
+      function pacoteCompletoTexto(nov, cena) {
+        var partes = [];
+        partes.push(nov.titulo + " — Cena " + cena.numero);
+        partes.push("Ideia: " + cena.ideia);
+        partes.push("");
+        partes.push("FALAS");
+        cena.pacote.falas.forEach(function (f, i) {
+          var p = findPersonagem(nov, f.personagemId);
+          var nome = p ? p.nome : f.personagemNome;
+          var voz = p ? p.voz : "";
+          partes.push((i + 1) + ". " + nome + ": \"" + f.texto + "\"" + (voz ? " (voz: " + voz + ")" : ""));
+        });
+        partes.push("");
+        partes.push("PROMPTS DO FLOW");
+        cena.pacote.falas.forEach(function (f, i) {
+          partes.push("Parte " + (i + 1) + ": " + promptFlow(nov, cena, f));
+        });
+        var semImagem = personagensSemImagemDaCena(nov, cena);
+        if (semImagem.length) {
+          partes.push("");
+          partes.push("PROMPTS DE IMAGEM (CHATGPT)");
+          semImagem.forEach(function (p) {
+            partes.push(p.nome + ": " + promptImagemPersonagem(nov, p));
+          });
+        }
+        partes.push("");
+        partes.push("PROMPT DE REVISÃO (CLAUDE)");
+        partes.push(promptRevisaoClaude(nov, cena));
+        return partes.join("\n");
+      }
+
+      function personagensSemImagemDaCena(nov, cena) {
+        var vistos = {};
+        var out = [];
+        cena.pacote.falas.forEach(function (f) {
+          var p = findPersonagem(nov, f.personagemId);
+          if (p && !p.imageData && !vistos[p.id]) {
+            vistos[p.id] = true;
+            out.push(p);
+          }
+        });
+        return out;
+      }
+
+      // ------------------------------------------------------------------
+      // Helpers
+      // ------------------------------------------------------------------
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function copyText(text, btn) {
+        function done() {
+          if (!btn) return;
+          var original = btn.getAttribute("data-label") || btn.textContent;
+          btn.textContent = "Copiado ✓";
+          window.setTimeout(function () { btn.textContent = original; }, 2000);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(); done(); });
+        } else {
+          fallback(); done();
+        }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
+
+      function downloadText(filename, text) {
+        var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      // ------------------------------------------------------------------
+      // Rendering
+      // ------------------------------------------------------------------
+      var app = document.getElementById("app");
+      var ui = {
+        confirmDeleteNovelinha: false,
+        confirmDeletePersonagem: {},
+        confirmDeleteCena: {},
+        editingPersonagem: null,
+        formError: "",
+        charError: "",
+        cenaError: "",
+        pacoteError: {}
+      };
+
+      function render() {
+        var nov = selectedId ? findNovelinha(selectedId) : null;
+        if (selectedId && !nov) selectedId = null;
+        app.innerHTML = nov ? viewDetalhe(nov) : viewHome();
+        bindEvents(nov);
+      }
+
+      function viewHome() {
+        var html = "";
+        html += "<h1 class=\"font-display\">Minhas novelinhas</h1>";
+        html += "<p class=\"dim\">Você escreve a ideia uma vez. A automação monta a imagem dos personagens travados e o pacote de prompts de cada cena pro ChatGPT, pro Claude e pro Flow.</p>";
+
+        html += "<form id=\"form-novelinha\" class=\"card\">";
+        html += "<h3 class=\"font-display\" style=\"font-size:1.25rem\">Criar novelinha nova</h3>";
+        html += "<div class=\"field\"><label for=\"nov-titulo\">Nome da novelinha</label>" +
+          "<input type=\"text\" id=\"nov-titulo\" maxlength=\"80\" placeholder=\"Ex.: Frutas do Destino\" /></div>";
+        html += "<div class=\"field\"><label for=\"nov-universo\">Universo (onde e com quem se passa)</label>" +
+          "<textarea id=\"nov-universo\" rows=\"2\" maxlength=\"300\" placeholder=\"Ex.: Frutas falantes que moram numa feira encantada\"></textarea></div>";
+        html += "<div class=\"field\"><label for=\"nov-estilo\">Estilo visual</label>" +
+          "<input type=\"text\" id=\"nov-estilo\" maxlength=\"200\" placeholder=\"Ex.: Desenho 3D colorido, fofo e expressivo\" /></div>";
+        html += "<p class=\"error\" id=\"nov-error\"></p>";
+        html += "<button type=\"submit\" class=\"btn-primary\" style=\"margin-top:1rem\">Criar novelinha</button>";
+        html += "</form>";
+
+        html += "<div>";
+        if (state.novelinhas.length === 0) {
+          html += "<p class=\"dim\" style=\"text-align:center;padding:1.5rem 0\">Nenhuma novelinha ainda. Crie a primeira aqui em cima. 🎬</p>";
+        }
+        state.novelinhas.forEach(function (n) {
+          html += "<button type=\"button\" class=\"novelinha-btn\" data-action=\"open\" data-id=\"" + n.id + "\">" +
+            "<span class=\"t font-display\">" + esc(n.titulo) + "</span>" +
+            (n.universo ? "<span class=\"small dim\" style=\"display:block;margin-top:0.15rem\">" + esc(n.universo) + "</span>" : "") +
+            "<span class=\"meta\">" + n.personagens.length + (n.personagens.length === 1 ? " personagem" : " personagens") +
+            " · " + n.cenas.length + (n.cenas.length === 1 ? " cena" : " cenas") + " · Abrir →</span></button>";
+        });
+        html += "</div>";
+
+        html += "<div class=\"card\">";
+        html += "<h3 class=\"font-display\">Cópia de segurança</h3>";
+        html += "<p class=\"small dim\" style=\"margin-top:0.35rem\">Baixe uma cópia de tudo que você criou e guarde o arquivo. Se trocar de celular ou limpar o navegador, é só importar a cópia aqui.</p>";
+        html += "<div class=\"row\" style=\"margin-top:0.75rem\">" +
+          "<button type=\"button\" class=\"btn-ghost\" data-action=\"export\">⬇ Exportar cópia</button>" +
+          "<button type=\"button\" class=\"btn-ghost\" data-action=\"import\">⬆ Importar cópia</button>" +
+          "<input type=\"file\" id=\"import-file\" accept=\"application/json,.json\" hidden />" +
+          "</div>";
+        html += "<p class=\"error\" id=\"import-error\"></p>";
+        html += "</div>";
+
+        return html;
+      }
+
+      function viewDetalhe(nov) {
+        var html = "";
+        html += "<button type=\"button\" class=\"back-btn\" data-action=\"back\">← Todas as novelinhas</button>";
+        html += "<h1 class=\"font-display\" style=\"margin-top:0\">" + esc(nov.titulo) + "</h1>";
+        if (nov.universo) html += "<p class=\"dim\">" + esc(nov.universo) + "</p>";
+        if (nov.estiloVisual) html += "<p class=\"small dim\">Estilo: " + esc(nov.estiloVisual) + "</p>";
+
+        var passos = [
+          { t: "Personagens travados", d: "Cadastre cada personagem uma vez: aparência e voz nunca mudam." },
+          { t: "Pacote da cena", d: "Escreva a ideia e as falas uma vez e a automação monta os prompts." },
+          { t: "Abrir e colar", d: "Copie cada prompt e cole no Flow, no ChatGPT ou no Claude." }
+        ];
+        html += "<div class=\"stack\" style=\"margin-top:1.25rem\">";
+        passos.forEach(function (s, i) {
+          html += "<div class=\"card step\" style=\"margin-top:0\"><span class=\"step-num font-display\">" + (i + 1) + "</span>" +
+            "<div><p style=\"font-weight:700;margin:0\">" + s.t + "</p><p class=\"small dim\" style=\"margin:0\">" + s.d + "</p></div></div>";
+        });
+        html += "</div>";
+        html += "<p class=\"small dim\" style=\"margin-top:0.75rem\">Como funciona: o ChatGPT, o Claude e o Flow não aceitam comandos de fora, então a automação prepara tudo aqui dentro — prompt da imagem do personagem, falas com a voz travada e prompts prontos — e você só copia e cola em cada um com os botões de abrir.</p>";
+
+        // Personagens
+        html += "<h2 class=\"font-display\">Personagens <span class=\"count\">(" + nov.personagens.length + ")</span></h2>";
+        html += "<div>";
+        nov.personagens.forEach(function (p) { html += viewPersonagem(nov, p); });
+        html += viewAddPersonagem();
+        html += "</div>";
+
+        // Cenas
+        html += "<h2 class=\"font-display\">Cenas <span class=\"count\">(" + nov.cenas.length + ")</span></h2>";
+        html += "<div>";
+        if (nov.personagens.length === 0) {
+          html += "<div class=\"warn-box\" style=\"margin-top:0.75rem\">Cadastre pelo menos um personagem travado aqui em cima antes de criar o pacote de uma cena.</div>";
+        }
+        nov.cenas.forEach(function (c) { html += viewCena(nov, c); });
+        html += viewAddCena();
+        html += "</div>";
+
+        // Delete novelinha
+        html += "<div class=\"divider\" style=\"margin-top:2.5rem\">";
+        if (ui.confirmDeleteNovelinha) {
+          html += "<div class=\"row\"><button type=\"button\" class=\"btn-danger-solid\" data-action=\"delete-novelinha\">Apagar novelinha mesmo</button>" +
+            "<button type=\"button\" class=\"btn-ghost\" data-action=\"cancel-delete-novelinha\">Cancelar</button></div>";
+        } else {
+          html += "<button type=\"button\" class=\"btn-danger-text\" data-action=\"ask-delete-novelinha\">Apagar esta novelinha</button>";
+        }
+        html += "</div>";
+
+        return html;
+      }
+
+      function viewPersonagem(nov, p) {
+        var editing = ui.editingPersonagem === p.id;
+        var prompt = promptImagemPersonagem(nov, p);
+        var html = "<article class=\"card\">";
+        html += "<div class=\"char-flex\">";
+        if (p.imageData) {
+          html += "<img class=\"char-img\" src=\"" + p.imageData + "\" alt=\"Imagem de referência de " + esc(p.nome) + "\" />";
+        } else {
+          html += "<div class=\"char-noimg\">Sem imagem ainda</div>";
+        }
+        html += "<div style=\"min-width:0;flex:1\">";
+        html += "<div class=\"row\" style=\"gap:0.5rem\"><h3 class=\"font-display\">" + esc(p.nome) + "</h3><span class=\"badge-lock\">🔒 Travado</span></div>";
+        html += "<p class=\"small\" style=\"margin-top:0.25rem\"><strong>Aparência:</strong> " + esc(p.aparencia) + "</p>";
+        html += "<p class=\"small\"><strong>Voz:</strong> " + esc(p.voz) + "</p>";
+        html += "</div></div>";
+
+        if (!editing) {
+          html += "<div class=\"row\" style=\"margin-top:0.75rem\">";
+          html += "<label class=\"btn-copy\" style=\"display:inline-flex;align-items:center;margin:0\" for=\"img-file-" + p.id + "\">" +
+            (p.imageData ? "Trocar imagem de referência" : "Colocar imagem de referência") + "</label>";
+          html += "<input type=\"file\" id=\"img-file-" + p.id + "\" accept=\"image/*\" hidden data-char-img=\"" + p.id + "\" />";
+          html += "<button type=\"button\" class=\"btn-ghost\" data-action=\"edit-personagem\" data-id=\"" + p.id + "\">Editar</button>";
+          if (ui.confirmDeletePersonagem[p.id]) {
+            html += "<button type=\"button\" class=\"btn-danger-solid\" data-action=\"delete-personagem\" data-id=\"" + p.id + "\">Apagar mesmo</button>";
+            html += "<button type=\"button\" class=\"btn-ghost\" data-action=\"cancel-delete-personagem\" data-id=\"" + p.id + "\">Cancelar</button>";
+          } else {
+            html += "<button type=\"button\" class=\"btn-ghost\" data-action=\"ask-delete-personagem\" data-id=\"" + p.id + "\" style=\"color:var(--danger)\">Apagar</button>";
+          }
+          html += "</div>";
+
+          html += "<details><summary>Ver o prompt da imagem deste personagem</summary>";
+          html += "<p class=\"prompt-box\">" + esc(prompt) + "</p>";
+          html += "<div class=\"row mt\">" +
+            "<button type=\"button\" class=\"btn-copy\" data-action=\"copy\" data-label=\"Copiar prompt da imagem\" data-text=\"" + esc(prompt) + "\">Copiar prompt da imagem</button>" +
+            "<a class=\"btn-open\" href=\"" + CHATGPT_URL + "\" target=\"_blank\" rel=\"noreferrer\">Abrir o ChatGPT ↗</a>" +
+            "<a class=\"btn-open\" href=\"" + FLOW_URL + "\" target=\"_blank\" rel=\"noreferrer\">Abrir o Flow ↗</a>" +
+            "</div>";
+          html += "<p class=\"tiny dim\" style=\"margin-top:0.5rem\">Gere a imagem com este prompt, baixe e coloque aqui como imagem de referência — ela é a mesma em todas as cenas.</p>";
+          html += "</details>";
+        } else {
+          html += "<form data-form=\"edit-personagem\" data-id=\"" + p.id + "\" style=\"margin-top:0.75rem\">";
+          html += "<div class=\"field\"><label for=\"ep-nome-" + p.id + "\">Nome</label><input type=\"text\" id=\"ep-nome-" + p.id + "\" maxlength=\"60\" value=\"" + esc(p.nome) + "\" /></div>";
+          html += "<div class=\"field\"><label for=\"ep-aparencia-" + p.id + "\">Aparência travada</label><textarea id=\"ep-aparencia-" + p.id + "\" rows=\"2\" maxlength=\"500\">" + esc(p.aparencia) + "</textarea></div>";
+          html += "<div class=\"field\"><label for=\"ep-voz-" + p.id + "\">Voz travada</label><input type=\"text\" id=\"ep-voz-" + p.id + "\" maxlength=\"300\" value=\"" + esc(p.voz) + "\" /></div>";
+          html += "<p class=\"error\" data-error-for=\"edit-personagem\"></p>";
+          html += "<div class=\"row\" style=\"margin-top:0.75rem\"><button type=\"submit\" class=\"btn-copy\">Salvar</button>" +
+            "<button type=\"button\" class=\"btn-ghost\" data-action=\"cancel-edit-personagem\">Cancelar</button></div>";
+          html += "</form>";
+        }
+        html += "</article>";
+        return html;
+      }
+
+      function viewAddPersonagem() {
+        var html = "<form id=\"form-personagem\" class=\"card\">";
+        html += "<h3 class=\"font-display\" style=\"font-size:1.125rem\">Novo personagem travado</h3>";
+        html += "<div class=\"field\"><label for=\"ap-nome\">Nome</label><input type=\"text\" id=\"ap-nome\" maxlength=\"60\" placeholder=\"Ex.: Dona Uva\" /></div>";
+        html += "<div class=\"field\"><label for=\"ap-aparencia\">Aparência (fica igual em todas as cenas)</label>" +
+          "<textarea id=\"ap-aparencia\" rows=\"2\" maxlength=\"500\" placeholder=\"Ex.: Uva roxa redondinha, óculos dourados, lenço rosa na cabeça, vestido florido\"></textarea></div>";
+        html += "<div class=\"field\"><label for=\"ap-voz\">Voz (fica igual em todas as falas)</label>" +
+          "<input type=\"text\" id=\"ap-voz\" maxlength=\"300\" placeholder=\"Ex.: Feminina madura, fofoqueira e animada\" /></div>";
+        html += "<p class=\"error\" id=\"ap-error\"></p>";
+        html += "<button type=\"submit\" class=\"btn-primary\" style=\"margin-top:0.75rem;padding:0.6rem 1.25rem\">Adicionar personagem</button>";
+        html += "</form>";
+        return html;
+      }
+
+      function viewCena(nov, cena) {
+        var html = "<article class=\"card\">";
+        html += "<div style=\"display:flex;gap:0.75rem;align-items:flex-start\">" +
+          "<span class=\"scene-num font-display\">" + cena.numero + "</span>" +
+          "<div style=\"min-width:0;flex:1\"><h3 class=\"font-display\">Cena " + cena.numero + "</h3>" +
+          "<p class=\"small dim\">" + esc(cena.ideia) + "</p></div></div>";
+
+        if (!cena.pacote) {
+          html += "<div style=\"margin-top:0.75rem\">";
+          html += "<button type=\"button\" class=\"btn-primary\" data-action=\"criar-pacote\" data-id=\"" + cena.id + "\">✨ Criar pacote da cena</button>";
+          html += "<p class=\"tiny dim\" style=\"text-align:center;margin-top:0.5rem\">Monta as tomadas com as vozes travadas, os prompts do Flow parte a parte, o prompt de imagem pro ChatGPT e o de revisão pro Claude — tudo de uma vez.</p>";
+          if (ui.pacoteError[cena.id]) html += "<p class=\"error\">" + esc(ui.pacoteError[cena.id]) + "</p>";
+          html += "</div>";
+        } else {
+          html += viewPacote(nov, cena);
+        }
+
+        html += "<div class=\"divider\">";
+        if (ui.confirmDeleteCena[cena.id]) {
+          html += "<div class=\"row\"><button type=\"button\" class=\"btn-danger-solid\" data-action=\"delete-cena\" data-id=\"" + cena.id + "\">Apagar cena mesmo</button>" +
+            "<button type=\"button\" class=\"btn-ghost\" data-action=\"cancel-delete-cena\" data-id=\"" + cena.id + "\">Cancelar</button></div>";
+        } else {
+          html += "<button type=\"button\" class=\"btn-danger-text\" data-action=\"ask-delete-cena\" data-id=\"" + cena.id + "\">Apagar cena</button>";
+        }
+        html += "</div>";
+        html += "</article>";
+        return html;
+      }
+
+      function viewPacote(nov, cena) {
+        var pacote = cena.pacote;
+        var html = "<div class=\"stack-lg\" style=\"margin-top:1rem\">";
+
+        // Falas
+        html += "<section><h4 class=\"section-title\">Falas da cena</h4>";
+        html += "<p class=\"small dim\" style=\"margin-top:0.25rem\">Escreva a fala curta de cada tomada (até umas 25 palavras, pra caber em ~10 segundos). Só um personagem fala por tomada — e só a boca dele se mexe.</p>";
+        html += "<div class=\"stack\" style=\"margin-top:0.5rem\">";
+        pacote.falas.forEach(function (f, i) {
+          var p = findPersonagem(nov, f.personagemId);
+          var nome = p ? p.nome : f.personagemNome;
+          var voz = p ? p.voz : "";
+          html += "<div class=\"fala-item\">" +
+            "<p class=\"small\" style=\"margin:0\"><strong>Tomada " + (i + 1) + " · " + esc(nome) + "</strong></p>" +
+            (voz ? "<p class=\"tiny dim\" style=\"margin:0.15rem 0 0\">🎙️ Voz travada: " + esc(voz) + "</p>" : "") +
+            "<textarea rows=\"2\" maxlength=\"300\" data-fala-input=\"" + cena.id + ":" + i + "\" placeholder=\"Escreva a fala curta de " + esc(nome) + "…\">" + esc(f.texto) + "</textarea>" +
+            "<div class=\"row\" style=\"margin-top:0.4rem\"><button type=\"button\" class=\"btn-ghost\" data-action=\"remove-fala\" data-cena=\"" + cena.id + "\" data-idx=\"" + i + "\">Tirar esta tomada</button></div>" +
+            "</div>";
+        });
+        html += "</div>";
+        if (nov.personagens.length) {
+          html += "<form data-form=\"add-fala\" data-id=\"" + cena.id + "\" class=\"row\" style=\"margin-top:0.75rem\">" +
+            "<span style=\"flex:1;min-width:10rem\"><label for=\"af-sel-" + cena.id + "\">Adicionar tomada de</label>" +
+            "<select id=\"af-sel-" + cena.id + "\">" +
+            nov.personagens.map(function (p) { return "<option value=\"" + p.id + "\">" + esc(p.nome) + "</option>"; }).join("") +
+            "</select></span>" +
+            "<button type=\"submit\" class=\"btn-ghost\" style=\"align-self:flex-end\">+ Adicionar fala</button></form>";
+        }
+        html += "</section>";
+
+        // Flow prompts
+        html += "<section><h4 class=\"section-title\">Passo 1 · Vídeo no Flow (parte a parte)</h4>";
+        html += "<p class=\"small dim\" style=\"margin-top:0.25rem\">Em cada parte: anexe a imagem de referência do personagem que fala, cole o prompt e gere. Uma parte de cada vez.</p>";
+        html += "<div class=\"stack\" style=\"margin-top:0.5rem\">";
+        pacote.falas.forEach(function (f, i) {
+          var prompt = promptFlow(nov, cena, f);
+          html += "<div><p class=\"small\" style=\"font-weight:700;margin:0 0 0.25rem\">Parte " + (i + 1) + " · ~10 segundos</p>" +
+            "<p class=\"prompt-box\" data-flow-box=\"" + cena.id + ":" + i + "\">" + esc(prompt) + "</p>" +
+            "<div class=\"row mt\"><button type=\"button\" class=\"btn-copy\" data-action=\"copy-flow\" data-label=\"Copiar prompt da parte " + (i + 1) + "\" data-cena=\"" + cena.id + "\" data-idx=\"" + i + "\">Copiar prompt da parte " + (i + 1) + "</button>" +
+            "<a class=\"btn-open\" href=\"" + FLOW_URL + "\" target=\"_blank\" rel=\"noreferrer\">Abrir o Flow ↗</a></div></div>";
+        });
+        html += "</div></section>";
+
+        // ChatGPT image prompts for characters without an image
+        var semImagem = personagensSemImagemDaCena(nov, cena);
+        if (semImagem.length) {
+          html += "<section><h4 class=\"section-title\">Passo extra · Imagem que falta, no ChatGPT</h4>";
+          html += "<p class=\"small dim\" style=\"margin-top:0.25rem\">Um personagem desta cena ainda não tem imagem de referência aqui. Gere com este prompt e use a imagem como referência nas partes dele.</p>";
+          html += "<div class=\"stack\" style=\"margin-top:0.5rem\">";
+          semImagem.forEach(function (p) {
+            var prompt = promptImagemPersonagem(nov, p);
+            html += "<div><p class=\"small\" style=\"font-weight:700;margin:0 0 0.25rem\">" + esc(p.nome) + "</p>" +
+              "<p class=\"prompt-box\">" + esc(prompt) + "</p>" +
+              "<div class=\"row mt\"><button type=\"button\" class=\"btn-copy\" data-action=\"copy\" data-label=\"Copiar prompt da imagem\" data-text=\"" + esc(prompt) + "\">Copiar prompt da imagem</button>" +
+              "<a class=\"btn-open\" href=\"" + CHATGPT_URL + "\" target=\"_blank\" rel=\"noreferrer\">Abrir o ChatGPT ↗</a></div></div>";
+          });
+          html += "</div></section>";
+        }
+
+        // Claude review
+        var rev = promptRevisaoClaude(nov, cena);
+        html += "<section><h4 class=\"section-title\">Passo 2 · Revisão no Claude</h4>";
+        html += "<p class=\"prompt-box\" style=\"margin-top:0.5rem\" data-claude-box=\"" + cena.id + "\">" + esc(rev) + "</p>";
+        html += "<div class=\"row mt\"><button type=\"button\" class=\"btn-copy\" data-action=\"copy-claude\" data-label=\"Copiar prompt de revisão\" data-cena=\"" + cena.id + "\">Copiar prompt de revisão</button>" +
+          "<a class=\"btn-open\" href=\"" + CLAUDE_URL + "\" target=\"_blank\" rel=\"noreferrer\">Abrir o Claude ↗</a></div></section>";
+
+        // Whole package
+        html += "<section><div class=\"row\">" +
+          "<button type=\"button\" class=\"btn-ghost\" data-action=\"copy-pacote\" data-label=\"Copiar pacote completo\" data-cena=\"" + cena.id + "\">Copiar pacote completo</button>" +
+          "<button type=\"button\" class=\"btn-ghost\" data-action=\"download-pacote\" data-cena=\"" + cena.id + "\">⬇ Baixar pacote (.txt)</button>" +
+          "</div></section>";
+
+        html += "</div>";
+        return html;
+      }
+
+      function viewAddCena() {
+        var html = "<form id=\"form-cena\" class=\"card\">";
+        html += "<h3 class=\"font-display\" style=\"font-size:1.125rem\">Nova cena</h3>";
+        html += "<div class=\"field\"><label for=\"ac-ideia\">Ideia da cena (escreva uma vez só)</label>" +
+          "<textarea id=\"ac-ideia\" rows=\"3\" maxlength=\"800\" placeholder=\"Ex.: Dona Uva chega na feira contando que viu o Abacaxildo conversando com duas frutas ao mesmo tempo; Moranguinha fica com ciúmes\"></textarea></div>";
+        html += "<p class=\"error\" id=\"ac-error\"></p>";
+        html += "<button type=\"submit\" class=\"btn-primary\" style=\"margin-top:0.75rem;padding:0.6rem 1.25rem\">Adicionar cena</button>";
+        html += "</form>";
+        return html;
+      }
+
+      // ------------------------------------------------------------------
+      // Package creation: one shot per character named in the idea
+      // (or every character, if none is named)
+      // ------------------------------------------------------------------
+      function criarPacote(nov, cena) {
+        if (!nov.personagens.length) {
+          ui.pacoteError[cena.id] = "Cadastre pelo menos um personagem travado antes de criar o pacote da cena.";
+          render();
+          return;
+        }
+        var ideiaLower = cena.ideia.toLowerCase();
+        var citados = nov.personagens.filter(function (p) {
+          return ideiaLower.indexOf(p.nome.toLowerCase()) !== -1;
+        });
+        var elenco = citados.length ? citados : nov.personagens.slice();
+        cena.pacote = {
+          falas: elenco.map(function (p) {
+            return { personagemId: p.id, personagemNome: p.nome, texto: "" };
+          })
+        };
+        delete ui.pacoteError[cena.id];
+        render();
+      }
+
+      // ------------------------------------------------------------------
+      // Image handling: downscale to keep the backup file small
+      // ------------------------------------------------------------------
+      function handleImageFile(personagemId, file) {
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          var img = new Image();
+          img.onload = function () {
+            var maxSide = 512;
+            var scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+            var canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            var ctx2d = canvas.getContext("2d");
+            ctx2d.drawImage(img, 0, 0, canvas.width, canvas.height);
+            var nov = findNovelinha(selectedId);
+            var p = findPersonagem(nov, personagemId);
+            if (p) {
+              p.imageData = canvas.toDataURL("image/jpeg", 0.85);
+              render();
+            }
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // ------------------------------------------------------------------
+      // Events
+      // ------------------------------------------------------------------
+      function bindEvents(nov) {
+        // Home: create novelinha
+        var formNov = document.getElementById("form-novelinha");
+        if (formNov) {
+          formNov.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var titulo = document.getElementById("nov-titulo").value.trim();
+            var err = document.getElementById("nov-error");
+            if (!titulo) { err.textContent = "Dê um nome para a novelinha."; return; }
+            var n = {
+              id: uid(),
+              titulo: titulo,
+              universo: document.getElementById("nov-universo").value.trim(),
+              estiloVisual: document.getElementById("nov-estilo").value.trim(),
+              personagens: [],
+              cenas: []
+            };
+            state.novelinhas.unshift(n);
+            selectedId = n.id;
+            render();
+          });
+        }
+        var importFile = document.getElementById("import-file");
+        if (importFile) {
+          importFile.addEventListener("change", function () {
+            var file = importFile.files && importFile.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function () {
+              try {
+                var data = JSON.parse(reader.result);
+                if (!data || !Array.isArray(data.novelinhas)) throw new Error("bad");
+                data.novelinhas.forEach(function (n) {
+                  if (!n.id || !n.titulo || !Array.isArray(n.personagens) || !Array.isArray(n.cenas)) throw new Error("bad");
+                });
+                state.novelinhas = data.novelinhas;
+                selectedId = null;
+                render();
+              } catch (err) {
+                var el = document.getElementById("import-error");
+                if (el) el.textContent = "Esse arquivo não é uma cópia válida. Tente o arquivo exportado por este app.";
+              }
+            };
+            reader.readAsText(file);
+          });
+        }
+
+        if (!nov) return;
+
+        // Add personagem
+        var formChar = document.getElementById("form-personagem");
+        if (formChar) {
+          formChar.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var nome = document.getElementById("ap-nome").value.trim();
+            var aparencia = document.getElementById("ap-aparencia").value.trim();
+            var voz = document.getElementById("ap-voz").value.trim();
+            var err = document.getElementById("ap-error");
+            if (!nome || !aparencia || !voz) {
+              err.textContent = "Preencha nome, aparência e voz — os três ficam travados.";
+              return;
+            }
+            nov.personagens.push({ id: uid(), nome: nome, aparencia: aparencia, voz: voz, imageData: null });
+            render();
+          });
+        }
+
+        // Add cena
+        var formCena = document.getElementById("form-cena");
+        if (formCena) {
+          formCena.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var ideia = document.getElementById("ac-ideia").value.trim();
+            var err = document.getElementById("ac-error");
+            if (!ideia) { err.textContent = "Escreva a ideia da cena: o que acontece e quem aparece."; return; }
+            var numero = nov.cenas.length ? Math.max.apply(null, nov.cenas.map(function (c) { return c.numero; })) + 1 : 1;
+            nov.cenas.push({ id: uid(), numero: numero, ideia: ideia, pacote: null });
+            render();
+          });
+        }
+
+        // Edit personagem forms
+        var editForms = document.querySelectorAll("form[data-form='edit-personagem']");
+        Array.prototype.forEach.call(editForms, function (form) {
+          form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var pid = form.getAttribute("data-id");
+            var p = findPersonagem(nov, pid);
+            if (!p) return;
+            var nome = form.querySelector("input[id^='ep-nome']").value.trim();
+            var aparencia = form.querySelector("textarea[id^='ep-aparencia']").value.trim();
+            var voz = form.querySelector("input[id^='ep-voz']").value.trim();
+            var err = form.querySelector("[data-error-for='edit-personagem']");
+            if (!nome || !aparencia || !voz) {
+              err.textContent = "Preencha nome, aparência e voz — os três ficam travados.";
+              return;
+            }
+            p.nome = nome; p.aparencia = aparencia; p.voz = voz;
+            ui.editingPersonagem = null;
+            render();
+          });
+        });
+
+        // Add fala forms
+        var falaForms = document.querySelectorAll("form[data-form='add-fala']");
+        Array.prototype.forEach.call(falaForms, function (form) {
+          form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var cenaId = form.getAttribute("data-id");
+            var cena = null;
+            nov.cenas.forEach(function (c) { if (c.id === cenaId) cena = c; });
+            if (!cena || !cena.pacote) return;
+            var sel = form.querySelector("select");
+            var p = findPersonagem(nov, sel.value);
+            if (!p) return;
+            cena.pacote.falas.push({ personagemId: p.id, personagemNome: p.nome, texto: "" });
+            render();
+          });
+        });
+
+        // Fala textareas: update state + live-refresh the Flow prompt and Claude box
+        var falaInputs = document.querySelectorAll("textarea[data-fala-input]");
+        Array.prototype.forEach.call(falaInputs, function (ta) {
+          ta.addEventListener("input", function () {
+            var parts = ta.getAttribute("data-fala-input").split(":");
+            var cenaId = parts[0];
+            var idx = parseInt(parts[1], 10);
+            var cena = null;
+            nov.cenas.forEach(function (c) { if (c.id === cenaId) cena = c; });
+            if (!cena || !cena.pacote || !cena.pacote.falas[idx]) return;
+            cena.pacote.falas[idx].texto = ta.value;
+            var box = document.querySelector("[data-flow-box='" + cenaId + ":" + idx + "']");
+            if (box) box.textContent = promptFlow(nov, cena, cena.pacote.falas[idx]);
+            var claudeBox = document.querySelector("[data-claude-box='" + cenaId + "']");
+            if (claudeBox) claudeBox.textContent = promptRevisaoClaude(nov, cena);
+          });
+        });
+
+        // Character image uploads
+        var imgInputs = document.querySelectorAll("input[data-char-img]");
+        Array.prototype.forEach.call(imgInputs, function (input) {
+          input.addEventListener("change", function () {
+            var file = input.files && input.files[0];
+            handleImageFile(input.getAttribute("data-char-img"), file);
+          });
+        });
+      }
+
+      // Delegated click actions
+      document.addEventListener("click", function (e) {
+        var el = e.target;
+        while (el && el !== document.body && !el.getAttribute("data-action")) el = el.parentElement;
+        if (!el || !el.getAttribute("data-action")) return;
+        var action = el.getAttribute("data-action");
+        var id = el.getAttribute("data-id");
+        var nov = selectedId ? findNovelinha(selectedId) : null;
+
+        function findCena(cenaId) {
+          if (!nov) return null;
+          var found = null;
+          nov.cenas.forEach(function (c) { if (c.id === cenaId) found = c; });
+          return found;
+        }
+
+        switch (action) {
+          case "open":
+            selectedId = id;
+            ui.confirmDeleteNovelinha = false;
+            ui.editingPersonagem = null;
+            render();
+            window.scrollTo(0, 0);
+            break;
+          case "back":
+            selectedId = null;
+            render();
+            window.scrollTo(0, 0);
+            break;
+          case "export":
+            downloadText("automacao-novelinha-copia.json", JSON.stringify(state, null, 2));
+            break;
+          case "import": {
+            var f = document.getElementById("import-file");
+            if (f) f.click();
+            break;
+          }
+          case "copy":
+            copyText(el.getAttribute("data-text") || "", el);
+            break;
+          case "copy-flow": {
+            var cenaF = findCena(el.getAttribute("data-cena"));
+            var idxF = parseInt(el.getAttribute("data-idx"), 10);
+            if (cenaF && cenaF.pacote) copyText(promptFlow(nov, cenaF, cenaF.pacote.falas[idxF]), el);
+            break;
+          }
+          case "copy-claude": {
+            var cenaC = findCena(el.getAttribute("data-cena"));
+            if (cenaC && cenaC.pacote) copyText(promptRevisaoClaude(nov, cenaC), el);
+            break;
+          }
+          case "copy-pacote": {
+            var cenaP = findCena(el.getAttribute("data-cena"));
+            if (cenaP && cenaP.pacote) copyText(pacoteCompletoTexto(nov, cenaP), el);
+            break;
+          }
+          case "download-pacote": {
+            var cenaD = findCena(el.getAttribute("data-cena"));
+            if (cenaD && cenaD.pacote) {
+              downloadText("cena-" + cenaD.numero + "-pacote.txt", pacoteCompletoTexto(nov, cenaD));
+            }
+            break;
+          }
+          case "criar-pacote": {
+            var cenaNew = findCena(id);
+            if (nov && cenaNew) criarPacote(nov, cenaNew);
+            break;
+          }
+          case "remove-fala": {
+            var cenaR = findCena(el.getAttribute("data-cena"));
+            var idxR = parseInt(el.getAttribute("data-idx"), 10);
+            if (cenaR && cenaR.pacote) {
+              cenaR.pacote.falas.splice(idxR, 1);
+              render();
+            }
+            break;
+          }
+          case "edit-personagem":
+            ui.editingPersonagem = id;
+            render();
+            break;
+          case "cancel-edit-personagem":
+            ui.editingPersonagem = null;
+            render();
+            break;
+          case "ask-delete-personagem":
+            ui.confirmDeletePersonagem[id] = true;
+            render();
+            break;
+          case "cancel-delete-personagem":
+            delete ui.confirmDeletePersonagem[id];
+            render();
+            break;
+          case "delete-personagem":
+            if (nov) {
+              nov.personagens = nov.personagens.filter(function (p) { return p.id !== id; });
+              delete ui.confirmDeletePersonagem[id];
+              render();
+            }
+            break;
+          case "ask-delete-cena":
+            ui.confirmDeleteCena[id] = true;
+            render();
+            break;
+          case "cancel-delete-cena":
+            delete ui.confirmDeleteCena[id];
+            render();
+            break;
+          case "delete-cena":
+            if (nov) {
+              nov.cenas = nov.cenas.filter(function (c) { return c.id !== id; });
+              delete ui.confirmDeleteCena[id];
+              render();
+            }
+            break;
+          case "ask-delete-novelinha":
+            ui.confirmDeleteNovelinha = true;
+            render();
+            break;
+          case "cancel-delete-novelinha":
+            ui.confirmDeleteNovelinha = false;
+            render();
+            break;
+          case "delete-novelinha":
+            state.novelinhas = state.novelinhas.filter(function (n) { return n.id !== selectedId; });
+            selectedId = null;
+            ui.confirmDeleteNovelinha = false;
+            render();
+            window.scrollTo(0, 0);
+            break;
+        }
+      });
+
+      render();
+    </script>
+  </body>
+</html>
